@@ -263,7 +263,7 @@ En este ejemplo, se establece una regla de tiempo de espera en las llamadas al s
     service externo httpbin.org:
 
     {{< text bash >}}
-    $ kubectl exec "$SOURCE_POD" -c curl -- time curl -o /dev/null -sS -w "%{\http_code}\n" http://httpbin.org/delay/5
+    $ kubectl exec "$SOURCE_POD" -c curl -- time curl -o /dev/null -sS -w "%{http_code}\n" http://httpbin.org/delay/5
     200
     real    0m5.024s
     user    0m0.003s
@@ -331,7 +331,7 @@ EOF
 3)  Espere unos segundos, luego realice la solicitud _curl_ nuevamente:
 
     {{< text bash >}}
-    $ kubectl exec "$SOURCE_POD" -c curl -- time curl -o /dev/null -sS -w "%{\http_code}\n" http://httpbin.org/delay/5
+    $ kubectl exec "$SOURCE_POD" -c curl -- time curl -o /dev/null -sS -w "%{http_code}\n" http://httpbin.org/delay/5
     504
     real    0m3.149s
     user    0m0.004s

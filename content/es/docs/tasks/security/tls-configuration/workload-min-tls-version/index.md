@@ -50,7 +50,7 @@ puede verificar que la versión mínima de TLS se configuró y funciona como se 
 * Verifique que `curl` se comunica correctamente con `httpbin` utilizando este comando:
 
     {{< text bash >}}
-    $ kubectl exec "$(kubectl get pod -l app=curl -n foo -o jsonpath={.items..metadata.name})" -c curl -n foo -- curl http://httpbin.foo:8000/ip -sS -o /dev/null -w "%{\nhttp_code}"
+    $ kubectl exec "$(kubectl get pod -l app=curl -n foo -o jsonpath={.items..metadata.name})" -c curl -n foo -- curl http://httpbin.foo:8000/ip -sS -o /dev/null -w "%{http_code}\n"
     200
     {{< /text >}}
 

@@ -407,13 +407,13 @@ spec:
 Envíe tráfico a la muestra de Bookinfo. Visite `http://$GATEWAY_URL/productpage` en su navegador web o emita el siguiente comando:
 
 {{< text bash >}}
-$ for i in {1..2}; do curl -s "http://$GATEWAY_URL/productpage" -o /dev/null -w "%{\http_code}\n"; sleep 3; done
+$ for i in {1..2}; do curl -s "http://$GATEWAY_URL/productpage" -o /dev/null -w "%{http_code}\n"; sleep 3; done
 200
 429
 {{< /text >}}
 
 {{< text bash >}}
-$ for i in {1..3}; do curl -s "http://$GATEWAY_URL/api/v1/products/${i}" -o /dev/null -w "%{\http_code}\n"; sleep 3; done
+$ for i in {1..3}; do curl -s "http://$GATEWAY_URL/api/v1/products/${i}" -o /dev/null -w "%{http_code}\n"; sleep 3; done
 200
 200
 429
@@ -434,7 +434,7 @@ el límite de tasa local para las instancias de `productpage` permite 4 solicitu
 Para confirmar esto, envíe solicitudes internas de `productpage`, desde el pod `ratings`, usando el siguiente comando `curl`:
 
 {{< text bash >}}
-$ kubectl exec "$(kubectl get pod -l app=ratings -o jsonpath='{.items[0].metadata.name}')" -c ratings -- bash -c 'for i in {1..5}; do curl -s productpage:9080/productpage -o /dev/null -w "%{\http_code}\n"; sleep 1; done'
+$ kubectl exec "$(kubectl get pod -l app=ratings -o jsonpath='{.items[0].metadata.name}')" -c ratings -- bash -c 'for i in {1..5}; do curl -s productpage:9080/productpage -o /dev/null -w "%{http_code}\n"; sleep 1; done'
 
 200
 200

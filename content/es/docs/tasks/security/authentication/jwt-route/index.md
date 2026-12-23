@@ -37,7 +37,7 @@ service para validar y enrutar correctamente basándose en los claims JWT.
 * Verifique que el workload `httpbin` y el ingress gateway funcionan como se espera utilizando este comando:
 
     {{< text bash >}}
-    $ curl "$INGRESS_HOST:$INGRESS_PORT"/headers -s -o /dev/null -w "%{\http_code}\n"
+    $ curl "$INGRESS_HOST:$INGRESS_PORT"/headers -s -o /dev/null -w "%{http_code}\n"
     200
     {{< /text >}}
 
